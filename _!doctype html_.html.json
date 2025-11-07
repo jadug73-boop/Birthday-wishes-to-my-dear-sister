@@ -1,0 +1,144 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <title>Happy Birthday, Nistha! — 7 November 2025</title>
+        <meta name="description" content="A lovely birthday webpage to celebrate Nistha on 7 November 2025" />
+          <style>
+              :root{
+                      --bg:#0f172a; --card:#0b1220; --accent:#ff69b4; --muted:#aab2c7;
+              }
+                  *{box-sizing:border-box}
+                      body{margin:0; font-family:'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: radial-gradient(1000px 600px at 10% 10%, rgba(255,105,180,0.08), transparent), linear-gradient(180deg,#071024 0%, #071a2d 100%); color:#e6eef8; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; overflow-x:hidden}
+                          .card{width:100%; max-width:900px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:18px; padding:28px; box-shadow:0 10px 40px rgba(2,6,23,0.6); position:relative; overflow:hidden; animation:fadeIn 1.5s ease-in-out}@keyframes fadeIn{from{opacity:0; transform:scale(0.95)} to{opacity:1; transform:scale(1)}}
+
+                          header{display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center; text-align:center}
+                          .avatar{width:120px; height:120px; border-radius:50%; background:linear-gradient(135deg,var(--accent),#7b61ff); display:flex; align-items:center; justify-content:center; font-size:36px; font-weight:700; color:#071124; animation:pop 2s infinite ease-in-out alternate}
+
+                          @keyframes pop{0%{transform:scale(1)}100%{transform:scale(1.1)}}
+
+                          h1{margin:10px 0 0; font-size:2rem}
+                          p.lead{margin:6px 0 0; color:var(--muted)}
+
+                          .date{font-size:0.9rem; color:var(--muted); font-weight:600; margin-top:6px}
+
+                          .content{margin-top:22px; display:flex; flex-direction:column; gap:20px; align-items:center}
+                          .message{background:rgba(255,255,255,0.03); padding:20px; border-radius:12px; max-width:700px; text-align:center; animation:slideUp 1.5s ease}
+
+                          @keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+                          .message p{line-height:1.7; margin:0; font-size:1rem}
+                          button{background:var(--accent); border:0; padding:12px 20px; border-radius:10px; font-weight:700; cursor:pointer; color:#071124; font-size:0.9rem; transition:transform 0.3s}
+                          button:hover{transform:scale(1.05)}
+                          button.ghost{background:transparent; border:1px solid rgba(255,255,255,0.1); color:var(--muted)}
+
+                          .photo{height:220px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); display:flex; align-items:center; justify-content:center; font-size:14px; color:var(--muted); padding:10px; width:90%; max-width:400px; text-align:center}
+
+                          footer{margin-top:20px; font-size:13px; color:var(--muted); text-align:center}
+
+                          .confetti{pointer-events:none; position:absolute; inset:0}
+
+                          @media (max-width:600px){
+                              h1{font-size:1.6rem}
+                                .avatar{width:90px; height:90px; font-size:28px}
+                                  button{padding:10px 16px; font-size:0.85rem}
+                                    .photo{height:180px}
+                          }
+
+                            </style>
+                            </head>
+                            <body>
+                              <div class="card" role="main">
+                                  <canvas class="confetti"></canvas>
+                                      <header>
+                                            <div class="avatar" id="avatar">N</div>
+                                                  <div>
+                                                          <h1 id="title">Happy Birthday, Nistha! 🎉</h1>
+                                                                  <p class="lead">Celebrating you with love on <strong>7 November 2025</strong>.</p>
+                                                                          <div class="date">Made with ♥ by your sibling</div>
+                                                                                </div>
+                                                                                    </header><div class="content">
+                                                                                      <div class="message" id="message">
+                                                                                          <p>Dear Nistha — Wishing you a day filled with laughter, sunshine, and all your favorite things. You are a bright light in our lives. May this year bring you endless happiness, success, and peace. 🎂💖</p>
+                                                                                            </div>
+
+                                                                                              <div class="photo" id="photoArea">Click below to add your favorite photo of Nistha 📸</div>
+
+                                                                                                <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center">
+                                                                                                    <button id="playSong">Play Birthday Tune 🎵</button>
+                                                                                                        <button id="confettiToggle">Confetti ✨</button>
+                                                                                                            <button class="ghost" id="photoBtn">Add Photo</button>
+                                                                                                                <button class="ghost" id="printBtn">Print / Save</button>
+                                                                                                                  </div>
+                                                                                                                  </div>
+
+                                                                                                                  <footer>
+                                                                                                                    <p>Happy Birthday, Nistha — 7 November 2025 🎈</p>
+                                                                                                                    </footer>
+
+                                                                                                                      </div>  <script>
+                                                                                                                          // Confetti animation
+                                                                                                                              const canvas = document.querySelector('.confetti');
+                                                                                                                                  const ctx = canvas.getContext('2d');
+                                                                                                                                      let pieces = [];
+                                                                                                                                          function resize(){ canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight; }
+                                                                                                                                              window.addEventListener('resize', resize); resize();
+
+                                                                                                                                                  function createPiece(){
+                                                                                                                                                          return {x: Math.random()*canvas.width, y:-10, w:8+Math.random()*10, h:8+Math.random()*10, vx:(Math.random()-0.5)*3, vy:2+Math.random()*4, rot:Math.random()*360, vr:(Math.random()-0.5)*8, color:`hsl(${Math.random()*360} 80% 60%)` }
+                                                                                                                                                  }
+                                                                                                                                                      let confettiOn = false;
+                                                                                                                                                          function startConfetti(){ confettiOn = true; for(let i=0;i<150;i++) pieces.push(createPiece()); }
+                                                                                                                                                              function stopConfetti(){ confettiOn = false; pieces=[]; ctx.clearRect(0,0,canvas.width,canvas.height); }
+
+                                                                                                                                                                  function loop(){ ctx.clearRect(0,0,canvas.width,canvas.height);
+                                                                                                                                                                        if(confettiOn){ for(let p of pieces){ p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.rot += p.vr; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180); ctx.fillStyle=p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); }
+                                                                                                                                                                                pieces = pieces.filter(p=>p.y < canvas.height+50);
+                                                                                                                                                                                        if(pieces.length<60) for(let i=0;i<30;i++) pieces.push(createPiece());
+                                                                                                                                                                                              }
+                                                                                                                                                                                                    requestAnimationFrame(loop);
+                                                                                                                                                                                                        }
+                                                                                                                                                                                                            loop();
+
+                                                                                                                                                                                                                document.getElementById('confettiToggle').addEventListener('click', ()=>{ confettiOn?stopConfetti():startConfetti(); });
+
+                                                                                                                                                                                                                    // Birthday tune
+                                                                                                                                                                                                                        let audioCtx, gainNode, musicOn=false;
+                                                                                                                                                                                                                            document.getElementById('playSong').addEventListener('click', ()=>{
+                                                                                                                                                                                                                                      if(!audioCtx){ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }
+                                                                                                                                                                                                                                            if(!musicOn){
+                                                                                                                                                                                                                                                        gainNode = audioCtx.createGain(); gainNode.gain.value=0.03; gainNode.connect(audioCtx.destination);
+                                                                                                                                                                                                                                                                const notes=[440,494,523,587,659,698,784]; let t=audioCtx.currentTime;
+                                                                                                                                                                                                                                                                        for(let i=0;i<notes.length;i++){ const osc=audioCtx.createOscillator(); osc.type='triangle'; osc.frequency.value=notes[i]; osc.connect(gainNode); osc.start(t+i*0.3); osc.stop(t+i*0.3+0.25); }
+                                                                                                                                                                                                                                                                                musicOn=true; document.getElementById('playSong').textContent='Playing 🎶';
+                                                                                                                                                                                                                                                                                        setTimeout(()=>{ musicOn=false; document.getElementById('playSong').textContent='Play Birthday Tune 🎵'; },2500);
+                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                            });
+
+                                                                                                                                                                                                                                // Photo upload
+                                                                                                                                                                                                                                    document.getElementById('photoBtn').addEventListener('click', ()=>{
+                                                                                                                                                                                                                                              const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*'; inp.onchange=e=>{
+                                                                                                                                                                                                                                                        const f=e.target.files[0]; if(!f) return; const url=URL.createObjectURL(f); const area=document.getElementById('photoArea'); area.style.backgroundImage=`url(${url})`; area.style.backgroundSize='cover'; area.style.backgroundPosition='center'; area.textContent='';
+                                                                                                                                                                                                                                              }; inp.click();
+                                                                                                                                                                                                                                    });
+
+                                                                                                                                                                                                                                        // Print or save
+                                                                                                                                                                                                                                            document.getElementById('printBtn').addEventListener('click',()=>window.print());
+
+                                                                                                                                                                                                                                                // Launch animation confetti when opened
+                                                                                                                                                                                                                                                    window.addEventListener('load',()=>{
+                                                                                                                                                                                                                                                              setTimeout(startConfetti,1000);
+                                                                                                                                                                                                                                                                    setTimeout(stopConfetti,7000);
+                                                                                                                                                                                                                                                    });
+                                                                                                                                                                                                                                                      </script></body>
+                                                                                                                                                                                                                                                      </html>
+                                                                                                                                                                                                                                                    })
+                                                                                                                                                                                                                                              }
+                                                                                                                                                                                                                                    })
+                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                            })
+                                                                                                                                                  }
+                          }
+              
